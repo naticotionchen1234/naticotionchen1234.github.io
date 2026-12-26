@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>naticotionchen1234 — 个人主页与项目空间</title>
+    <meta
+      name="description"
+      content="naticotionchen1234 的个人静态网站，集中展示开源仓库、技术笔记与近期探索。"
+    />
+    <meta property="og:title" content="naticotionchen1234 — 个人主页与项目空间" />
+    <meta
+      property="og:description"
+      content="记录代码实践、开源项目与学习笔记的个人空间。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://naticotionchen1234.github.io/" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 顶部导航 -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="brand-link">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>naticotionchen1234</span>
+        </a>
+
+        <nav class="nav-links" id="primary-nav" aria-label="主导航">
+          <a href="#about">关于</a>
+          <a href="#projects">项目仓库</a>
+          <a href="#focus">关注方向</a>
+          <a href="#journal">近期动态</a>
+          <a href="#contact">联系</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="切换深色或浅色主题"
+          >
+            <span id="theme-label">深色</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            id="menu-toggle"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 首屏介绍：你可以直接修改这里的标题和自我介绍 -->
+      <section class="hero" id="about">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">GITHUB PAGES · PERSONAL SPACE</p>
+            <h1 class="hero-title">你好，这里是 naticotionchen1234 的数字花园。</h1>
+            <p class="hero-lead">
+              欢迎来到我的个人主页。我在这里整理自己的开源项目、学习笔记和正在折腾的小工具。你可以直接浏览下方同步自
+              GitHub 的仓库列表，或前往我的 GitHub 主页了解更多。
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary" id="cta-projects">
+                浏览项目仓库
+              </a>
+              <a
+                href="https://github.com/naticotionchen1234"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                id="cta-github"
+              >
+                访问 GitHub 主页 ↗
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span>公开仓库 <strong id="repo-count">2</strong></span>
+              <span>托管平台 <strong>GitHub Pages</strong></span>
+              <span>状态 <strong>持续更新中</strong></span>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="artwork-frame">
+              <img
+                src="assets/hero-art.jpg"
+                alt="暖色纸张上的极简几何建筑线条插画"
+                width="1200"
+                height="900"
+                loading="eager"
+              />
+            </div>
+            <figcaption class="artwork-caption">
+              <span>FIG. 01 — ARCH &amp; FORM</span>
+              <span>naticotionchen1234.github.io</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 项目仓库（自动从 GitHub API 同步最新公开仓库） -->
+      <section class="section reveal" id="projects">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-num">01 / PROJECTS</span>
+              <h2 class="section-title">开源与代码仓库</h2>
+            </div>
+            <p class="section-subtitle">
+              页面会自动读取你在 GitHub 上新建的公开仓库，无需每次手动维护链接。
+            </p>
+          </div>
+
+          <div class="projects-toolbar">
+            <span class="repo-status" id="repo-status">正在从 GitHub 同步仓库列表…</span>
+            <button type="button" class="icon-btn" id="refresh-repos">
+              刷新列表
+            </button>
+          </div>
+
+          <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 关注方向：按自己的兴趣修改以下三栏 -->
+      <section class="section reveal" id="focus">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-num">02 / FOCUS</span>
+              <h2 class="section-title">当前探索的方向</h2>
+            </div>
+            <p class="section-subtitle">
+              保持好奇，把想法写成能跑起来的代码。
+            </p>
+          </div>
+
+          <div class="focus-list">
+            <article class="focus-item">
+              <div class="focus-label">01 · WEB &amp; INTERFACE</div>
+              <h3>网页设计与前端实践</h3>
+              <p>
+                用简洁的 HTML、CSS 和 JavaScript 打造加载迅速、阅读舒适的静态站点与交互小工具。
+              </p>
+            </article>
+
+            <article class="focus-item">
+              <div class="focus-label">02 · WORKFLOW &amp; GIT</div>
+              <h3>版本管理与自动化</h3>
+              <p>
+                熟悉 Git 分支协作、提交规范和 GitHub Actions，让每次代码更新都有迹可循。
+              </p>
+            </article>
+
+            <article class="focus-item">
+              <div class="focus-label">03 · NOTES &amp; BUILDING</div>
+              <h3>持续记录与公开构建</h3>
+              <p>
+                把踩过的坑和学到的知识沉淀到仓库中，用公开记录倒逼自己把问题想清楚。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 近期动态 / 日志 -->
+      <section class="section reveal" id="journal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-num">03 / JOURNAL</span>
+              <h2 class="section-title">更新记录</h2>
+            </div>
+            <p class="section-subtitle">记录这个站点与仓库的每一步成长。</p>
+          </div>
+
+          <ul class="journal-list">
+            <li class="journal-row">
+              <time class="journal-date" datetime="2026-12-26">2026.12.26</time>
+              <div>
+                <h3 class="journal-title">个人静态网站与首个代码仓库正式上线</h3>
+                <p class="journal-note">
+                  完成了 GitHub Pages 主页搭建，并初始化了第一个练习与项目仓库 my-first-repo。
+                </p>
+              </div>
+              <span class="journal-tag">里程碑</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 联系方式 -->
+      <section class="section reveal" id="contact">
+        <div class="container">
+          <div class="contact-panel">
+            <div>
+              <h2>想交流或一起做点有意思的东西？</h2>
+              <p>
+                欢迎直接在 GitHub 上关注我，或者在任意仓库下提 Issue 留言讨论。
+              </p>
+            </div>
+            <a
+              href="https://github.com/naticotionchen1234"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              id="contact-github-btn"
+            >
+              前往 GitHub 联系我 ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="current-year">2026</span> naticotionchen1234 · Hosted on GitHub Pages</span>
+        <div class="footer-links">
+          <a
+            href="https://github.com/naticotionchen1234/naticotionchen1234.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            网站源码
+          </a>
+          <a
+            href="https://github.com/naticotionchen1234/my-first-repo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            my-first-repo
+          </a>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
